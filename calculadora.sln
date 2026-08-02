@@ -1,0 +1,85 @@
+﻿//ASSIGNMENT TEST: CALCULADORA SIMPLES
+
+//Sem método:
+
+//Console.WriteLine("Olá!");
+//Console.WriteLine("Digite um numero:");
+//int primeiroNumero = int.Parse(Console.ReadLine());
+//Console.WriteLine("Digite um segundo numero:");
+//int segundoNumero = int.Parse(Console.ReadLine());
+
+//Console.WriteLine("O que quer fazer com esses numeros?");
+//Console.WriteLine("[A]dição");
+//Console.WriteLine("[S]ubtração");
+//Console.WriteLine("[M]ultiplicação");
+//var operacaoDesejada = Console.ReadLine();
+
+//if (operacaoDesejada == "A" || operacaoDesejada == "a")
+//{
+//    var soma = primeiroNumero + segundoNumero;
+//    Console.WriteLine(primeiroNumero + " + " + segundoNumero + " = " + soma);
+//}
+//else if (operacaoDesejada == "S" || operacaoDesejada == "s")
+//{
+//    var subtracao = primeiroNumero - segundoNumero;
+//    Console.WriteLine(primeiroNumero + " - " + segundoNumero + " = " + subtracao);
+//}
+//else if (operacaoDesejada == "M" || operacaoDesejada == "m")
+//{
+//    var multiplicacao = primeiroNumero * segundoNumero;
+//    Console.WriteLine(primeiroNumero + " * " + segundoNumero + " = " + multiplicacao);
+//}
+//else
+//{
+//    Console.WriteLine("Escolha inválida");
+//}
+
+//Console.WriteLine("Aperte qualquer tecla para fechar");
+//Console.ReadKey();
+
+//com método: 
+void EquacaoFinal
+    (int primeiroNumero, int segundoNumero, int resultado, string @operator)
+{
+    Console.WriteLine(primeiroNumero + " " + @operator + " " + segundoNumero + " = " + resultado);
+}
+
+bool CaseInsensitiveCheck(string esquerda, string direita)
+{
+    return esquerda.ToUpper() == direita.ToUpper();
+}
+
+Console.WriteLine("Olá!");
+Console.WriteLine("Digite um numero:");
+int primeiroNumero = int.Parse(Console.ReadLine());
+Console.WriteLine("Digite um segundo numero:");
+int segundoNumero = int.Parse(Console.ReadLine());
+
+Console.WriteLine("O que quer fazer com esses numeros?");
+Console.WriteLine("[A]dição");
+Console.WriteLine("[S]ubtração");
+Console.WriteLine("[M]ultiplicação");
+var operacaoDesejada = Console.ReadLine();
+
+if (CaseInsensitiveCheck(operacaoDesejada, "A"))
+{
+    var soma = primeiroNumero + segundoNumero;
+    EquacaoFinal(primeiroNumero, segundoNumero, soma, "+");
+}
+else if (CaseInsensitiveCheck(operacaoDesejada, "S"))
+{
+    var subtracao = primeiroNumero - segundoNumero;
+    EquacaoFinal(primeiroNumero, segundoNumero, subtracao, "-");
+}
+else if (CaseInsensitiveCheck(operacaoDesejada, "M"))
+{
+    var multiplicacao = primeiroNumero * segundoNumero;
+    EquacaoFinal(primeiroNumero, segundoNumero, multiplicacao, "*");
+}
+else
+{
+    Console.WriteLine("Escolha inválida");
+}
+
+Console.WriteLine("Aperte qualquer tecla para fechar");
+Console.ReadKey();
